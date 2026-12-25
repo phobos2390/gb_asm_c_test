@@ -1,0 +1,65 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "gb",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "GBDK_HOME": "/usr/share/gbdk-2020",
+        "CMAKE_TOOLCHAIN_FILE": "toolchains/gameboy.toolchain"
+      }
+    },
+    {
+      "name": "linux",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "toolchains/linux.toolchain"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-gb",
+      "configurePreset": "gb",
+      "displayName": "Build GameBoy"
+    },
+    {
+      "name": "build-linux",
+      "configurePreset": "linux",
+      "displayName": "Build linux"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "gb-workflow",
+      "steps": [
+        {
+          "type": "configure", 
+          "name": "gb"
+        },
+        {
+          "type": "build", 
+          "name": "build-gb"
+        }
+      ]
+    },
+    {
+      "name": "linux-workflow",
+      "steps": [
+        {
+          "type": "configure", 
+          "name": "linux"
+        },
+        {
+          "type": "build", 
+          "name": "build-linux"
+        }
+      ]
+    }
+  ]
+}

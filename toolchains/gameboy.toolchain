@@ -1,0 +1,43 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR lr35902) # The Game Boy CPU architecture
+
+# --- Configure this path to your local GBDK installation ---
+if(NOT DEFINED GBDK_HOME)
+    set(GBDK_HOME "/opt/gbdk" CACHE PATH "Path to GBDK-2020 root directory")
+else()
+    message("using GBDK_HOME at ${GBDK_HOME}")
+endif()
+
+# Specify the compilers (GBDK uses lcc as a frontend wrapper)
+set(CMAKE_C_COMPILER   "${GBDK_HOME}/bin/lcc")
+set(CMAKE_ASM_COMPILER "${GBDK_HOME}/bin/lcc")
+
+# Force CMake to skip compiler sanity checks (since it's a cross-compiler)
+set(CMAKE_C_COMPILER_FORCED TRUE)
+set(CMAKE_ASM_COMPILER_FORCED TRUE)
+
+set(TARGET_ARCH_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/asm/gb")
+set(TARGET_ARCH_EXTENSION "asm")
+set(TARGET_ARCH_BIN_EXTENSION ".gb")
+
+#file(GLOB TARGET_LIBRARIES ${GBDK_HOME}/lib/gb/*.lib
+#                           ${GBDK_HOME}/lib/gb/*.o
+#                           ${GBDK_HOME}/lib/sm83/*.lib
+#                           ${GBDK_HOME}/lib/sm83/*.o)
+
+# Tell CMake to recognize .s and .asm files as assembly
+list(APPEND CMAKE_ASM_SOURCE_FILE_EXTENSIONS s;asm)
+
+# GBDK flags: -msm83:gb tells lcc to target the Game Boy
+set(GB_FLAGS -msm83:gb )
+set(TOOLCHAIN_FLAGS ${GB_FLAGS})
+set(TOOLCHAIN_LINKER_FLAGS -no-crt -Wl-k${GBDK_HOME}/lib/gb -Wl-k${GBDK_HOME}/lib/sm83 ${GBDK_HOME}/lib/gb/crt0.o)
+
+set(TOOLCHAIN_INCLUDES "${GBDK_HOME}/include"
+                       "${CMAKE_CURRENT_SOURCE_DIR}/src/c/gb")
+
+set(USE_ASM true)
+
+set(CMAKE_C_LINK_EXECUTABLE
+    "<CMAKE_C_COMPILER> <LINK_FLAGS> <OBJECTS> -o <TARGET> <LINK_LIBRARIES>"
+)

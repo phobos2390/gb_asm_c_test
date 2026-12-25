@@ -1,0 +1,16 @@
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+
+# Specify the compilers (GBDK uses lcc as a frontend wrapper)
+set(CMAKE_C_COMPILER "${GBDK_HOME}/bin/gcc")
+
+set(TARGET_ARCH_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/c/asm_alt")
+set(TARGET_ARCH_EXTENSION ".c")
+set(TARGET_ARCH_BIN_EXTENSION "")
+
+set(CMAKE_TOOLCHAIN_FLAGS "")
+
+set(TOOLCHAIN_INCLUDES "${TARGET_ARCH_SRC}"
+                       "${CMAKE_CURRENT_SOURCE_DIR}/src/c/linux")
+
+set(USE_ASM false)
